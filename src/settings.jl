@@ -542,7 +542,7 @@ still be called. It resets both skip settings, `SkipCommands()` and `SkipFileReg
 function SkipFileRegExp(dss::DSSContext, Value::String)
     @checked dss_ccall(dss.capi.Settings_Set_SkipFileRegExp, dss.ctx, Value)
 end
-SkipFileRegExp(Value::Float64) = SkipFileRegExp(DSS_DEFAULT_CTX, Value)
+SkipFileRegExp(Value::String) = SkipFileRegExp(DSS_DEFAULT_CTX, Value)
 
 """
 Switch the property names according to the target style.
@@ -571,8 +571,7 @@ still be called and it will reset both skip settings, `SkipCommands` and `SkipFi
 (Getter)
 """
 function SkipCommands(dss::DSSContext)::Vector{String}
-    int_commands = get_int32_array(dss.capi.Settings_Get_SkipCommands, dss)
-    return [Executive.Command(dss, i) for i in int_commands]
+    return get_string_array(dss.capi.Settings_Get_SkipCommands, dss)
 end
 SkipCommands() = SkipCommands(DSS_DEFAULT_CTX)
 
@@ -589,11 +588,8 @@ still be called and it will reset both skip settings, `SkipCommands` and `SkipFi
 (Setter)
 """
 function SkipCommands(dss::DSSContext, Value::Vector{String})
-    # Map the strings to integer indices; let the KeyError raise if invalid commands are passed
-    str_commands = Dict(lowercase(Executive.Command(dss, i)) => i for i in 1:Executive.NumCommands(dss))
-    int_commands = [str_commands[lowercase(s)] for s in str_commands]
-    value, value_ptr, value_cnt = prepare_int32_array(int_commands)
-    @checked dss_ccall(dss.capi.Settings_Set_SkipCommands, dss.ctx, value_ptr, value_cnt)
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.Settings_Set_SkipCommands, dss.ctx, ValuePtr, ValueCount)
 end
 SkipCommands(Value::Vector{String}) = SkipCommands(DSS_DEFAULT_CTX, Value)
 

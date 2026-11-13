@@ -218,7 +218,7 @@ end
 NormalState(Value::Union{Int,Lib.ActionCodes}) = NormalState(DSS_DEFAULT_CTX, Value)
 
 """
-Open relay's controlled element and lock out the relay.
+Open (all phases of) the relay's controlled element and lock out the relay.
 
 Original COM help: <https://opendss.epri.com/Open4.html>
 """
@@ -238,7 +238,7 @@ end
 Reset() = Reset(DSS_DEFAULT_CTX)
 
 """
-Close the switched object controlled by the relay. Resets relay to first operation.
+Close (all phases of) the switched object controlled by the relay. Resets relay to first operation.
 
 Original COM help: <https://opendss.epri.com/Close5.html>
 """
@@ -246,5 +246,71 @@ function Close(dss::DSSContext)
     @checked dss_ccall(dss.capi.Relays_Close, dss.ctx)
 end
 Close() = Close(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the relay's controlled object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function States(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.Relays_Get_States, dss)
+end
+States() = States(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the relay's controlled object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function States(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.Relays_Set_States, dss.ctx, ValuePtr, ValueCount)
+end
+States(Value::Vector{String}) = States(DSS_DEFAULT_CTX, Value)
+
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the relay's controlled object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function NormalStates(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.Relays_Get_NormalStates, dss)
+end
+NormalStates() = NormalStates(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the relay's controlled object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function NormalStates(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.Relays_Set_NormalStates, dss.ctx, ValuePtr, ValueCount)
+end
+NormalStates(Value::Vector{String}) = NormalStates(DSS_DEFAULT_CTX, Value)
 
 end

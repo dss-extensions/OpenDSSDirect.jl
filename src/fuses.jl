@@ -349,4 +349,70 @@ function Reset(dss::DSSContext)
 end
 Reset() = Reset(DSS_DEFAULT_CTX)
 
+"""
+Fuse rated interrupting current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Fuse component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Getter)
+"""
+function InterruptingRating(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Fuses_Get_InterruptingRating, dss.ctx)
+end
+InterruptingRating() = InterruptingRating(DSS_DEFAULT_CTX)
+
+
+"""
+Fuse rated interrupting current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Fuse component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Setter)
+"""
+function InterruptingRating(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Fuses_Set_InterruptingRating, dss.ctx, Value)
+end
+InterruptingRating(Value::Float64) = InterruptingRating(DSS_DEFAULT_CTX, Value)
+
+"""
+Multiplier for the phase TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Fuse component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command. If the states are uniform, this function works as in legacy versions.
+
+Previous to OpenDSS 11, the fuse's `RatedCurrent` was used as the multiplier.
+
+(Getter)
+"""
+function CurveMultiplier(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Fuses_Get_CurveMultiplier, dss.ctx)
+end
+CurveMultiplier() = CurveMultiplier(DSS_DEFAULT_CTX)
+
+
+"""
+Multiplier for the phase TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Fuse component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command. If the states are uniform, this function works as in legacy versions.
+
+Previous to OpenDSS 11, the fuse's `RatedCurrent` was used as the multiplier.
+
+(Setter)
+"""
+function CurveMultiplier(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Fuses_Set_CurveMultiplier, dss.ctx, Value)
+end
+CurveMultiplier(Value::Float64) = CurveMultiplier(DSS_DEFAULT_CTX, Value)
+
 end

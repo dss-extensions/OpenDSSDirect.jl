@@ -850,6 +850,7 @@ mutable struct AltDSSCAPI
     DSS_GR_DataPtr_PInteger::altdss_func_i32p_cvp
     DSS_GetGRPointers::altdss_func_v_cvp_f64ppp_i32ppp_i8ppp_i32pp_i32pp_i32pp
     DSS_GetMem::altdss_func_vp_cvp_u64
+    DSS_Get_APILevel::altdss_func_i32_cvp
     DSS_Get_AllowChangeDir::altdss_func_u16_cvp
     DSS_Get_AllowDOScmd::altdss_func_u16_cvp
     DSS_Get_AllowEditor::altdss_func_u16_cvp
@@ -901,8 +902,10 @@ mutable struct AltDSSCAPI
     Fuses_Close::altdss_func_v_cvp
     Fuses_Get_AllNames::altdss_func_v_cvp_strs_i32p
     Fuses_Get_Count::altdss_func_i32_cvp
+    Fuses_Get_CurveMultiplier::altdss_func_f64_cvp
     Fuses_Get_Delay::altdss_func_f64_cvp
     Fuses_Get_First::altdss_func_i32_cvp
+    Fuses_Get_InterruptingRating::altdss_func_f64_cvp
     Fuses_Get_MonitoredObj::altdss_func_cstr_cvp
     Fuses_Get_MonitoredTerm::altdss_func_i32_cvp
     Fuses_Get_Name::altdss_func_cstr_cvp
@@ -919,7 +922,9 @@ mutable struct AltDSSCAPI
     Fuses_IsBlown::altdss_func_u16_cvp
     Fuses_Open::altdss_func_v_cvp
     Fuses_Reset::altdss_func_v_cvp
+    Fuses_Set_CurveMultiplier::altdss_func_v_cvp_f64
     Fuses_Set_Delay::altdss_func_v_cvp_f64
+    Fuses_Set_InterruptingRating::altdss_func_v_cvp_f64
     Fuses_Set_MonitoredObj::altdss_func_v_cvp_cstr
     Fuses_Set_MonitoredTerm::altdss_func_v_cvp_i32
     Fuses_Set_Name::altdss_func_v_cvp_cstr
@@ -1636,37 +1641,53 @@ mutable struct AltDSSCAPI
     Reclosers_Get_AllNames::altdss_func_v_cvp_strs_i32p
     Reclosers_Get_Count::altdss_func_i32_cvp
     Reclosers_Get_First::altdss_func_i32_cvp
+    Reclosers_Get_GndFastPickup::altdss_func_f64_cvp
+    Reclosers_Get_GndSlowPickup::altdss_func_f64_cvp
     Reclosers_Get_GroundInst::altdss_func_f64_cvp
     Reclosers_Get_GroundTrip::altdss_func_f64_cvp
+    Reclosers_Get_InterruptingRating::altdss_func_f64_cvp
     Reclosers_Get_MonitoredObj::altdss_func_cstr_cvp
     Reclosers_Get_MonitoredTerm::altdss_func_i32_cvp
     Reclosers_Get_Name::altdss_func_cstr_cvp
     Reclosers_Get_Next::altdss_func_i32_cvp
     Reclosers_Get_NormalState::altdss_func_i32_cvp
+    Reclosers_Get_NormalStates::altdss_func_v_cvp_strs_i32p
     Reclosers_Get_NumFast::altdss_func_i32_cvp
+    Reclosers_Get_PhFastPickup::altdss_func_f64_cvp
+    Reclosers_Get_PhSlowPickup::altdss_func_f64_cvp
     Reclosers_Get_PhaseInst::altdss_func_f64_cvp
     Reclosers_Get_PhaseTrip::altdss_func_f64_cvp
     Reclosers_Get_Pointer::altdss_func_vp_cvp
+    Reclosers_Get_RatedCurrent::altdss_func_f64_cvp
     Reclosers_Get_RecloseIntervals::altdss_func_v_cvp_f64pp_i32p
     Reclosers_Get_RecloseIntervals_GR::altdss_func_v_cvp
     Reclosers_Get_Shots::altdss_func_i32_cvp
     Reclosers_Get_State::altdss_func_i32_cvp
+    Reclosers_Get_States::altdss_func_v_cvp_strs_i32p
     Reclosers_Get_SwitchedObj::altdss_func_cstr_cvp
     Reclosers_Get_SwitchedTerm::altdss_func_i32_cvp
     Reclosers_Get_idx::altdss_func_i32_cvp
     Reclosers_Open::altdss_func_v_cvp
     Reclosers_Reset::altdss_func_v_cvp
+    Reclosers_Set_GndFastPickup::altdss_func_v_cvp_f64
+    Reclosers_Set_GndSlowPickup::altdss_func_v_cvp_f64
     Reclosers_Set_GroundInst::altdss_func_v_cvp_f64
     Reclosers_Set_GroundTrip::altdss_func_v_cvp_f64
+    Reclosers_Set_InterruptingRating::altdss_func_v_cvp_f64
     Reclosers_Set_MonitoredObj::altdss_func_v_cvp_cstr
     Reclosers_Set_MonitoredTerm::altdss_func_v_cvp_i32
     Reclosers_Set_Name::altdss_func_v_cvp_cstr
     Reclosers_Set_NormalState::altdss_func_v_cvp_i32
+    Reclosers_Set_NormalStates::altdss_func_v_cvp_cstrp_i32
     Reclosers_Set_NumFast::altdss_func_v_cvp_i32
+    Reclosers_Set_PhFastPickup::altdss_func_v_cvp_f64
+    Reclosers_Set_PhSlowPickup::altdss_func_v_cvp_f64
     Reclosers_Set_PhaseInst::altdss_func_v_cvp_f64
     Reclosers_Set_PhaseTrip::altdss_func_v_cvp_f64
+    Reclosers_Set_RatedCurrent::altdss_func_v_cvp_f64
     Reclosers_Set_Shots::altdss_func_v_cvp_i32
     Reclosers_Set_State::altdss_func_v_cvp_i32
+    Reclosers_Set_States::altdss_func_v_cvp_cstrp_i32
     Reclosers_Set_SwitchedObj::altdss_func_v_cvp_cstr
     Reclosers_Set_SwitchedTerm::altdss_func_v_cvp_i32
     Reclosers_Set_idx::altdss_func_v_cvp_i32
@@ -1750,8 +1771,10 @@ mutable struct AltDSSCAPI
     Relays_Get_Name::altdss_func_cstr_cvp
     Relays_Get_Next::altdss_func_i32_cvp
     Relays_Get_NormalState::altdss_func_i32_cvp
+    Relays_Get_NormalStates::altdss_func_v_cvp_strs_i32p
     Relays_Get_Pointer::altdss_func_vp_cvp
     Relays_Get_State::altdss_func_i32_cvp
+    Relays_Get_States::altdss_func_v_cvp_strs_i32p
     Relays_Get_SwitchedObj::altdss_func_cstr_cvp
     Relays_Get_SwitchedTerm::altdss_func_i32_cvp
     Relays_Get_idx::altdss_func_i32_cvp
@@ -1761,7 +1784,9 @@ mutable struct AltDSSCAPI
     Relays_Set_MonitoredTerm::altdss_func_v_cvp_i32
     Relays_Set_Name::altdss_func_v_cvp_cstr
     Relays_Set_NormalState::altdss_func_v_cvp_i32
+    Relays_Set_NormalStates::altdss_func_v_cvp_cstrp_i32
     Relays_Set_State::altdss_func_v_cvp_i32
+    Relays_Set_States::altdss_func_v_cvp_cstrp_i32
     Relays_Set_SwitchedObj::altdss_func_v_cvp_cstr
     Relays_Set_SwitchedTerm::altdss_func_v_cvp_i32
     Relays_Set_idx::altdss_func_v_cvp_i32
@@ -1820,8 +1845,7 @@ mutable struct AltDSSCAPI
     Settings_Get_NormVminpu::altdss_func_f64_cvp
     Settings_Get_PriceCurve::altdss_func_cstr_cvp
     Settings_Get_PriceSignal::altdss_func_f64_cvp
-    Settings_Get_SkipCommands::altdss_func_v_cvp_i32pp_i32p
-    Settings_Get_SkipCommands_GR::altdss_func_v_cvp
+    Settings_Get_SkipCommands::altdss_func_v_cvp_strs_i32p
     Settings_Get_SkipFileRegExp::altdss_func_cstr_cvp
     Settings_Get_Trapezoidal::altdss_func_u16_cvp
     Settings_Get_UEregs::altdss_func_v_cvp_i32pp_i32p
@@ -1847,7 +1871,7 @@ mutable struct AltDSSCAPI
     Settings_Set_NormVminpu::altdss_func_v_cvp_f64
     Settings_Set_PriceCurve::altdss_func_v_cvp_cstr
     Settings_Set_PriceSignal::altdss_func_v_cvp_f64
-    Settings_Set_SkipCommands::altdss_func_v_cvp_ci32p_i32
+    Settings_Set_SkipCommands::altdss_func_v_cvp_cstrp_i32
     Settings_Set_SkipFileRegExp::altdss_func_v_cvp_cstr
     Settings_Set_Trapezoidal::altdss_func_v_cvp_u16
     Settings_Set_UEregs::altdss_func_v_cvp_ci32p_i32
@@ -2009,6 +2033,7 @@ mutable struct AltDSSCAPI
     Storages_Set_kWhRated::altdss_func_v_cvp_f64
     Storages_Set_kvar::altdss_func_v_cvp_f64
     Storages_Set_puSOC::altdss_func_v_cvp_f64
+    SwtControls_Close::altdss_func_v_cvp
     SwtControls_Get_Action::altdss_func_i32_cvp
     SwtControls_Get_AllNames::altdss_func_v_cvp_strs_i32p
     SwtControls_Get_Count::altdss_func_i32_cvp
@@ -2018,18 +2043,25 @@ mutable struct AltDSSCAPI
     SwtControls_Get_Name::altdss_func_cstr_cvp
     SwtControls_Get_Next::altdss_func_i32_cvp
     SwtControls_Get_NormalState::altdss_func_i32_cvp
+    SwtControls_Get_NormalStates::altdss_func_v_cvp_strs_i32p
     SwtControls_Get_Pointer::altdss_func_vp_cvp
+    SwtControls_Get_RatedCurrent::altdss_func_f64_cvp
     SwtControls_Get_State::altdss_func_i32_cvp
+    SwtControls_Get_States::altdss_func_v_cvp_strs_i32p
     SwtControls_Get_SwitchedObj::altdss_func_cstr_cvp
     SwtControls_Get_SwitchedTerm::altdss_func_i32_cvp
     SwtControls_Get_idx::altdss_func_i32_cvp
+    SwtControls_Open::altdss_func_v_cvp
     SwtControls_Reset::altdss_func_v_cvp
     SwtControls_Set_Action::altdss_func_v_cvp_i32
     SwtControls_Set_Delay::altdss_func_v_cvp_f64
     SwtControls_Set_IsLocked::altdss_func_v_cvp_u16
     SwtControls_Set_Name::altdss_func_v_cvp_cstr
     SwtControls_Set_NormalState::altdss_func_v_cvp_i32
+    SwtControls_Set_NormalStates::altdss_func_v_cvp_cstrp_i32
+    SwtControls_Set_RatedCurrent::altdss_func_v_cvp_f64
     SwtControls_Set_State::altdss_func_v_cvp_i32
+    SwtControls_Set_States::altdss_func_v_cvp_cstrp_i32
     SwtControls_Set_SwitchedObj::altdss_func_v_cvp_cstr
     SwtControls_Set_SwitchedTerm::altdss_func_v_cvp_i32
     SwtControls_Set_idx::altdss_func_v_cvp_i32

@@ -393,4 +393,262 @@ function Reset(dss::DSSContext)
 end
 Reset() = Reset(DSS_DEFAULT_CTX)
 
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the recloser.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function NormalStates(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.Reclosers_Get_NormalStates, dss)
+end
+NormalStates() = NormalStates(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the recloser.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function NormalStates(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.Reclosers_Set_NormalStates, dss.ctx, ValuePtr, ValueCount)
+end
+NormalStates(Value::Vector{String}) = NormalStates(DSS_DEFAULT_CTX, Value)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the recloser.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function States(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.Reclosers_Get_States, dss)
+end
+States() = States(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the recloser.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function States(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.Reclosers_Set_States, dss.ctx, ValuePtr, ValueCount)
+end
+States(Value::Vector{String}) = States(DSS_DEFAULT_CTX, Value)
+
+"""
+Multiplier for the phase fast TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Getter)
+"""
+function PhFastPickup(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_PhFastPickup, dss.ctx)
+end
+PhFastPickup() = PhFastPickup(DSS_DEFAULT_CTX)
+
+"""
+Multiplier for the phase fast TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Setter)
+"""
+function PhFastPickup(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_PhFastPickup, dss.ctx, Value)
+end
+PhFastPickup(Value::Float64) = PhFastPickup(DSS_DEFAULT_CTX, Value)
+
+"""
+Multiplier for the phase slow TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Getter)
+"""
+function PhSlowPickup(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_PhSlowPickup, dss.ctx)
+end
+PhSlowPickup() = PhSlowPickup(DSS_DEFAULT_CTX)
+
+"""
+Multiplier for the phase slow TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Setter)
+"""
+function PhSlowPickup(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_PhSlowPickup, dss.ctx, Value)
+end
+PhSlowPickup(Value::Float64) = PhSlowPickup(DSS_DEFAULT_CTX, Value)
+
+"""
+Recloser rated interrupting current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Getter)
+"""
+function InterruptingRating(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_InterruptingRating, dss.ctx)
+end
+InterruptingRating() = InterruptingRating(DSS_DEFAULT_CTX)
+
+"""
+Recloser rated interrupting current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Setter)
+"""
+function InterruptingRating(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_InterruptingRating, dss.ctx, Value)
+end
+InterruptingRating(Value::Float64) = InterruptingRating(DSS_DEFAULT_CTX, Value)
+
+"""
+Recloser continuous rated current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Getter)
+"""
+function RatedCurrent(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_RatedCurrent, dss.ctx)
+end
+RatedCurrent() = RatedCurrent(DSS_DEFAULT_CTX)
+
+"""
+Recloser continuous rated current in amperes.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Setter)
+"""
+function RatedCurrent(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_RatedCurrent, dss.ctx, Value)
+end
+RatedCurrent(Value::Float64) = RatedCurrent(DSS_DEFAULT_CTX, Value)
+
+"""
+Multiplier for the ground slow TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Getter)
+"""
+function GndSlowPickup(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_GndSlowPickup, dss.ctx)
+end
+GndSlowPickup() = GndSlowPickup(DSS_DEFAULT_CTX)
+
+"""
+Multiplier for the ground slow TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Setter)
+"""
+function GndSlowPickup(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_GndSlowPickup, dss.ctx, Value)
+end
+GndSlowPickup(Value::Float64) = GndSlowPickup(DSS_DEFAULT_CTX, Value)
+
+"""
+Multiplier for the ground fast TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Getter)
+"""
+function GndFastPickup(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.Reclosers_Get_GndFastPickup, dss.ctx)
+end
+GndFastPickup() = GndFastPickup(DSS_DEFAULT_CTX)
+
+"""
+Multiplier for the ground fast TCC curve.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the Recloser component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11.
+
+(Setter)
+"""
+function GndFastPickup(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.Reclosers_Set_GndFastPickup, dss.ctx, Value)
+end
+GndFastPickup(Value::Float64) = GndFastPickup(DSS_DEFAULT_CTX, Value)
+
 end

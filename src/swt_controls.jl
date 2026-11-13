@@ -73,7 +73,7 @@ function Idx(dss::DSSContext, Value::Int)
 end
 Idx(Value::Int) = Idx(DSS_DEFAULT_CTX, Value)
 
-"""Reset SWT controls"""
+"""Reset the active switch control object"""
 function Reset(dss::DSSContext)
     @checked dss_ccall(dss.capi.SwtControls_Reset, dss.ctx)
 end
@@ -245,5 +245,119 @@ function SwitchedTerm(dss::DSSContext, Value::Int)
     @checked dss_ccall(dss.capi.SwtControls_Set_SwitchedTerm, dss.ctx, Value)
 end
 SwitchedTerm(Value::Int) = SwitchedTerm(DSS_DEFAULT_CTX, Value)
+
+"""
+Manual opening of all phases of the switched object.
+"""
+function Open(dss::DSSContext)
+    @checked dss_ccall(dss.capi.SwtControls_Open, dss.ctx)
+end
+Open() = Open(DSS_DEFAULT_CTX)
+
+"""
+Close all phases of the switched object.
+"""
+function Close(dss::DSSContext)
+    dss_ccall(dss.capi.SwtControls_Close, dss.ctx)
+end
+Close() = Close(DSS_DEFAULT_CTX)
+
+"""
+Switch continuous rated current in amperes. Defaults to 0.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the SwtControl component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Getter)
+"""
+function RatedCurrent(dss::DSSContext)::Float64
+    return @checked dss_ccall(dss.capi.SwtControls_Get_RatedCurrent, dss.ctx)
+end
+RatedCurrent() = RatedCurrent(DSS_DEFAULT_CTX)
+
+"""
+Switch continuous rated current in amperes. Defaults to 0.
+
+**Future compatibility warning:** OpenDSS 11 introduced changes in the SwtControl component and API. 
+For AltDSS 0.15, the changes are enabled when a circuit is built after enabling the `FutureFeatures` flag 
+and issuing a `Clear` command.
+
+Introduced in OpenDSS 11, but the value is not used internally for either power flow or reporting.
+
+(Setter)
+"""
+function RatedCurrent(dss::DSSContext, Value::Float64)
+    @checked dss_ccall(dss.capi.SwtControls_Set_RatedCurrent, dss.ctx, Value)
+end
+RatedCurrent(Value::Float64) = RatedCurrent(DSS_DEFAULT_CTX, Value)
+
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the switched object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function NormalStates(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.SwtControls_Get_NormalStates, dss)
+end
+NormalStates() = NormalStates(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the normal state of each phase of the switched object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function NormalStates(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.SwtControls_Set_NormalStates, dss.ctx, ValuePtr, ValueCount)
+end
+NormalStates(Value::Vector{String}) = NormalStates(DSS_DEFAULT_CTX, Value)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the switched object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Getter)
+"""
+function States(dss::DSSContext)::Vector{String}
+    return get_string_array(dss.capi.SwtControls_Get_States, dss)
+end
+States() = States(DSS_DEFAULT_CTX)
+
+"""
+Array of strings ('open' or 'closed') indicating the state of each phase of the switched object.
+
+**Future compatibility warning:** OpenDSS 11 introduced per phase states. For AltDSS, this
+is enabled when a circuit is built after enabling the `FutureFeatures` flag and issuing
+a `Clear` command.
+
+This function is not available in previous versions, or without `FutureFeatures` flag in AltDSS.
+
+(Setter)
+"""
+function States(dss::DSSContext, Value::Vector{String})
+    Value, ValuePtr, ValueCount = prepare_string_array(Value)
+    @checked dss_ccall(dss.capi.SwtControls_Set_States, dss.ctx, ValuePtr, ValueCount)
+end
+States(Value::Vector{String}) = States(DSS_DEFAULT_CTX, Value)
 
 end

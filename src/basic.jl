@@ -385,6 +385,21 @@ function CompatFlags(dss::DSSContext)::UInt32
 end
 CompatFlags() = CompatFlags(DSS_DEFAULT_CTX)
 
+"""
+Returns the API level as an integer.
+
+Currently, represents the approximate date (e.g. `20230923`) of the API (C-API) and data model.
+
+For modern AltDSS releases, this is tracked in the engine itself. For EPRI's OpenDSS releases,
+the DSS-Extensions Oddie wrapper tries to detect the DSS library features.
+
+**(API Extension)**
+"""
+function APILevel(dss::DSSContext)::Int32
+    return @checked dss_ccall(dss.capi.DSS_Get_APILevel, dss.ctx)
+end
+APILevel() = APILevel(DSS_DEFAULT_CTX)
+
 end
 
 const DSS = Basic
