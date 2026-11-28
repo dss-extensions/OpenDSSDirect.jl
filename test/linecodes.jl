@@ -61,3 +61,41 @@ end
 
 end # testset
 
+
+@testset "Lines/LineCodes matrices with a separate context" begin
+
+# The matrix getters that take a context must size the result with the Phases of that
+# context, not of the default one. Make the active line and line code of the default
+# context single-phase, and use three-phase ones in a separate context.
+@test Lines.Idx(2) === nothing
+@test Lines.Phases() == 1
+@test LineCodes.Idx(2) === nothing
+@test LineCodes.Phases() == 1
+
+ctx = Basic.NewContext()
+for cmd in ("clear", "new circuit.ctxtest basekv=12.47",
+            "new linecode.lc3 nphases=3 r1=0.3 x1=0.6 r0=0.6 x0=1.8 c1=10 c0=5 units=km",
+            "new line.l3 bus1=sourcebus bus2=b2 linecode=lc3 length=1 units=km",
+            "solve")
+    dss(ctx, cmd)
+end
+
+@test Lines.First(ctx) == 1
+@test Lines.Phases(ctx) == 3
+for m in (Lines.RMatrix(ctx), Lines.XMatrix(ctx), Lines.CMatrix(ctx))
+    @test size(m) == (3, 3)
+end
+@test Lines.RMatrix(ctx)[1, 1] ≈ (0.6 + 2 * 0.3) / 3 # Rs = (R0 + 2 R1) / 3
+@test Lines.RMatrix(ctx)[1, 2] ≈ (0.6 - 0.3) / 3     # Rm = (R0 - R1) / 3
+
+@test LineCodes.First(ctx) == 1
+@test LineCodes.Phases(ctx) == 3
+for m in (LineCodes.Rmatrix(ctx), LineCodes.Xmatrix(ctx), LineCodes.Cmatrix(ctx))
+    @test size(m) == (3, 3)
+end
+@test LineCodes.Xmatrix(ctx)[1, 1] ≈ (1.8 + 2 * 0.6) / 3
+
+# The default context was not touched
+@test Lines.Phases() == 1
+
+end # testset
