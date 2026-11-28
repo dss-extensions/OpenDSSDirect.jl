@@ -42,7 +42,7 @@ C1(Value::Float64) = C1(DSS_DEFAULT_CTX, Value)
 
 """Capacitance matrix, nF per unit length (Getter)"""
 function Cmatrix(dss::DSSContext)::Matrix{Float64}
-    n = Phases()
+    n = Phases(dss)
     if n == 0
         cmatrix = reshape(Float64[], (0, 0))
     else
@@ -161,7 +161,7 @@ R1(Value::Float64) = R1(DSS_DEFAULT_CTX, Value)
 
 """Resistance matrix, ohms per unit length (Getter)"""
 function Rmatrix(dss::DSSContext)::Matrix{Float64}
-    n = Phases()
+    n = Phases(dss)
     if n == 0
         rmatrix = reshape(Float64[], (0, 0))
     else
@@ -223,7 +223,7 @@ X1(Value::Float64) = X1(DSS_DEFAULT_CTX, Value)
 
 """Reactance matrix, ohms per unit length (Getter)"""
 function Xmatrix(dss::DSSContext)::Matrix{Float64}
-    n = Phases()
+    n = Phases(dss)
     if n == 0
         xmatrix = reshape(Float64[], (0, 0))
     else
